@@ -1,0 +1,25 @@
+# NCA-AIIO Lab 02: DCGM Telemetry XID & Uncorrectable ECC Alert Rules
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: nvidia-dcgm-ai-factory-alerts
+  namespace: gpu-operator
+spec:
+  groups:
+    - name: gpu-health-critical
+      rules:
+        - alert: NvidiaGpuDoubleBitEccError
+          expr: DCGM_FI_DEV_ECC_DBE_VOL_TOTAL > 0
+          for: 1m
+          labels:
+            severity: critical
+            action: cordon-and-drain
+          annotations:
+            summary: "Uncorrectable Double-Bit ECC detected on {{ $labels.Hostname }} GPU {{ $labels.gpu }}"
+        - alert: NvidiaGpuCriticalXidError
+          expr: DCGM_FI_DEV_XID_ERRORS == 48 or DCGM_FI_DEV_XID_ERRORS == 74 or DCGM_FI_DEV_XID_ERRORS == 79
+          for: 0m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Critical XID ({{ $value }}) on {{ $labels.Hostname }} GPU {{ $labels.gpu }} (NVLink/PCIe/ECC)"

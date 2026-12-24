@@ -1,0 +1,34 @@
+# NCP-AIN Lab 08: NVIDIA Network Operator NicClusterPolicy for GPUDirect RDMA
+apiVersion: mellanox.com/v1alpha1
+kind: NicClusterPolicy
+metadata:
+  name: nic-cluster-policy
+spec:
+  ofedDriver:
+    image: doca-driver
+    repository: nvcr.io/nvidia/mellanox
+    version: 24.10-0.7.0.0-0
+    startupProbe:
+      initialDelaySeconds: 10
+      periodSeconds: 20
+  rdmaSharedDevicePlugin:
+    image: k8s-rdma-shared-dev-plugin
+    repository: ghcr.io/mellanox
+    version: v1.5.1
+    config: |
+      {
+        "configList": [
+          {
+            "resourceName": "rdma_shared_device_a",
+            "rdmaHcaMax": 63,
+            "selectors": {
+              "vendors": ["15b3"],
+              "deviceIDs": ["1021"]
+            }
+          }
+        ]
+      }
+  nvPeerDriver:
+    image: nv-peer-mem-driver
+    repository: nvcr.io/nvidia/mellanox
+    version: 1.3-0

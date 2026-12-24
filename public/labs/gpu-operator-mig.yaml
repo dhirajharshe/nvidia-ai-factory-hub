@@ -1,0 +1,24 @@
+# NCA-AIIO Lab 01: NVIDIA GPU Operator Mixed MIG Profile Configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: custom-mig-parted-config
+  namespace: gpu-operator
+data:
+  config.yaml: |
+    version: v1
+    mig-configs:
+      all-disabled:
+        - devices: all
+          mig-enabled: false
+      inference-mixed-h100:
+        - devices: [0,1,2,3]
+          mig-enabled: true
+          mig-devices:
+            "1g.10gb": 4
+            "3g.40gb": 1
+        - devices: [4,5,6,7]
+          mig-enabled: false
+---
+# Apply label to target worker node:
+# kubectl label nodes dgx-worker-01 nvidia.com/mig.config=inference-mixed-h100 --overwrite

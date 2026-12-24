@@ -1,0 +1,15 @@
+# NCP-AIN Lab 07: Ansible Playbook for Spectrum-X Lossless RoCEv2 & Adaptive Routing (Cumulus NVUE)
+- name: Configure NVIDIA Spectrum-4 Leaf Switches for Spectrum-X AI Fabric
+  hosts: spectrum_x_leaves
+  become: true
+  tasks:
+    - name: Configure Lossless RoCEv2 QoS (PFC Priority 3 + ECN) & Adaptive Routing
+      ansible.builtin.command: "{{ item }}"
+      loop:
+        - nv set qos roce enable on
+        - nv set qos roce mode lossless
+        - nv set qos pfc-watchdog state enabled
+        - nv set qos pfc-watchdog polling-interval 100
+        - nv set router adaptive-routing enable on
+        - nv set interface swp1-32 link mtu 9216
+        - nv config apply -y
