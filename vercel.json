@@ -3,5 +3,13 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "nvidia-ai-factory-hub\\.vercel\\.app" }],
+      "destination": "https://dhirajharshe.com/:path*",
+      "permanent": true
+    }
+  ]
 }
