@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { defaultProfile } from './data/profile.js';
 import { allLabs } from './data/labs/index.js';
 import { drillQuestions } from './data/drillQuestions.js';
@@ -122,6 +123,7 @@ export default function App() {
         <ProfileModal profile={profile} onSave={handleSaveProfile} onClose={() => setShowProfileModal(false)} />
       )}
       {showLinkedInModal && <LinkedInModal profile={profile} onClose={() => setShowLinkedInModal(false)} />}
+      <Analytics />
     </div>
   );
 }
