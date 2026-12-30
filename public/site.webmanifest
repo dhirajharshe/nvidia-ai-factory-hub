@@ -1,0 +1,20 @@
+{
+  "name": "Dhiraj Harshe — NVIDIA AI Factory Portfolio",
+  "short_name": "Dhiraj Harshe",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080c12",
+  "theme_color": "#080c12"
+}
