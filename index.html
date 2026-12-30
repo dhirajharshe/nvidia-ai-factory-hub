@@ -7,11 +7,14 @@
     <meta name="description" content="Dhiraj Harshe — Technical Project Engineer | DevOps & API Automation SME | NCP-AII Certified. Hands-on NVIDIA AI Factory lab portfolio across NCA-AIIO, NCP-AII, and NCP-AIN." />
     <link rel="canonical" href="https://dhirajharshe.com/" />
 
-    <!-- Favicon (PNG) -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <!-- Favicon & Manifest (Google Search requires >= 48x48px square PNG/ICO) -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- OpenGraph & Twitter Metadata -->
+    <meta property="og:site_name" content="Dhiraj Harshe" />
     <meta property="og:title" content="Dhiraj Harshe | NVIDIA AI Factory Infrastructure & Networking Lab Portfolio" />
     <meta property="og:description" content="Hands-on runbooks, interactive CLI simulator, Rail-Optimized InfiniBand/Spectrum-X topology & troubleshooting scenarios across NCA-AIIO, NCP-AII, and NCP-AIN." />
     <meta property="og:type" content="website" />
@@ -22,28 +25,27 @@
     <meta name="twitter:description" content="Technical Project Engineer | DevOps & API Automation SME | NCP-AII Certified." />
     <meta name="twitter:image" content="https://dhirajharshe.com/og-preview.png" />
 
-    <!-- Structured Data (Person) -->
+    <!-- Structured Data (WebSite + Person) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Dhiraj Harshe",
-        "jobTitle": "Technical Project Engineer | DevOps & API Automation SME | NCP-AII Certified",
-        "url": "https://dhirajharshe.com/",
-        "image": "https://dhirajharshe.com/og-preview.png",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Computacenter"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/in/dhiraj-harshe",
-          "https://github.com/dhirajharshe"
-        ]
-      }
-    </script>
-  </head>
-  <body class="bg-[#080c12] text-slate-100 antialiased selection:bg-[#76B900]/30 selection:text-lime-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Dhiraj Harshe",
+            "alternateName": "DH AI Factory Portfolio",
+            "url": "https://dhirajharshe.com/"
+          },
+          {
+            "@type": "Person",
+            "name": "Dhiraj Harshe",
+            "jobTitle": "Technical Project Engineer | DevOps & API Automation SME | NCP-AII Certified",
+            "url": "https://dhirajharshe.com/",
+            "image": "https://dhirajharshe.com/og-preview.png",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Computacenter"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/dhiraj-harshe",
+              "
